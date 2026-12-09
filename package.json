@@ -10,7 +10,7 @@
     "deploy": "npx wrangler deploy"
   },
   "dependencies": {
-    "calculos-br": "^1.3.0"
+    "calculos-br": "^1.4.0"
   },
   "engines": {
     "node": ">=22.5"
