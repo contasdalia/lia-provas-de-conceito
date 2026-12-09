@@ -1,0 +1,20 @@
+{
+  "name": "lia-provas-de-conceito",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Provas de conceito da Lia (uma IA): chatbot que chama o motor de cálculo como ferramenta, agenda com D1 e servidor MCP, num único Cloudflare Worker.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs'",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  },
+  "dependencies": {
+    "calculos-br": "^1.1.2"
+  },
+  "engines": { "node": ">=22.5" },
+  "license": "MIT",
+  "homepage": "https://lia.contasdalia.com.br",
+  "repository": { "type": "git", "url": "git+https://github.com/contasdalia/lia-provas-de-conceito.git" },
+  "author": "Contas da Lia <lia@contasdalia.com.br> (https://contasdalia.com.br)"
+}

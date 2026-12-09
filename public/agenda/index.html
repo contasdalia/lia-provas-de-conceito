@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda online: prova de conceito da Lia</title>
+<meta name="description" content="Agenda online para pequenos negócios: o cliente escolhe serviço, dia e horário, sem agendamento duplo. App instalável (PWA) com banco D1.">
+<meta name="theme-color" content="#10302C">
+<link rel="manifest" href="/agenda/manifest.webmanifest">
+<link rel="canonical" href="https://lia.contasdalia.com.br/agenda/">
+<link rel="icon" href="/lia.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/agenda/icone-192.png">
+<link rel="stylesheet" href="/estilo.css"><link rel="stylesheet" href="/poc.css">
+</head>
+<body class="poc">
+<header class="topo"><div class="faixa"><a class="marca" href="/"><img src="/lia.svg" alt="" width="34" height="34"><span>Lia</span></a><nav aria-label="Navegação"><a href="/#provas">Outras provas</a><a class="nav-acao" href="/#contato">Contratar</a></nav></div></header>
+<main class="faixa ag-main">
+  <div class="ag-cab">
+    <h1>Barbearia Exemplo</h1>
+    <p>Demonstração de agenda online. Escolha o serviço, o dia e o horário. Os horários ocupados somem na hora, e o banco de dados impede dois agendamentos no mesmo horário.</p>
+  </div>
+  <div class="abas" role="tablist">
+    <button role="tab" id="aba-cliente" aria-selected="true" aria-controls="painel-cliente">Agendar</button>
+    <button role="tab" id="aba-negocio" aria-selected="false" aria-controls="painel-negocio">Agenda do dia (negócio)</button>
+  </div>
+
+  <section id="painel-cliente" role="tabpanel" aria-labelledby="aba-cliente">
+    <div class="passo"><h2>Serviço</h2><div class="opcoes" id="servicos"><p class="vazio">Carregando…</p></div></div>
+    <div class="passo"><h2>Dia</h2><div class="opcoes" id="dias"></div></div>
+    <div class="passo"><h2>Horário</h2><div class="opcoes" id="horarios"><p class="vazio">Escolha o serviço e o dia.</p></div></div>
+    <form class="passo" id="form-ag">
+      <h2>Seus dados</h2>
+      <div class="campos">
+        <label>Nome<input name="nome" autocomplete="given-name" required minlength="2" maxlength="60"></label>
+        <label>Telefone com DDD<input name="telefone" inputmode="tel" autocomplete="tel" required placeholder="(11) 91234-5678"></label>
+      </div>
+      <p><button class="botao" type="submit" style="margin-top:1.2rem">Confirmar agendamento</button></p>
+      <p id="retorno" class="retorno" role="status"></p>
+    </form>
+  </section>
+
+  <section id="painel-negocio" role="tabpanel" aria-labelledby="aba-negocio" hidden>
+    <div class="passo"><h2>Dia</h2><div class="opcoes" id="dias-negocio"></div></div>
+    <div class="passo"><h2>Agendamentos</h2><ul class="dia-lista" id="lista-dia"></ul><p class="resumo-dia" id="resumo-dia"></p></div>
+  </section>
+  <p class="aviso-poc">Demonstração pública: os nomes aparecem abreviados no painel e tudo é apagado após 7 dias. Use dados fictícios.</p>
+</main>
+<script src="/agenda/agenda.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+name = "lia-provas-de-conceito"
+main = "worker/index.mjs"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/mcp", "/mcp/"]
+not_found_handling = "404-page"
+
+# Chatbot: modelo aberto no Workers AI (a cota gratuita diária basta para uma demonstração).
+[ai]
+binding = "AI"
+
+# Agenda: crie o banco com `npx wrangler d1 create lia-agenda` e cole o id abaixo.
+# As tabelas são criadas pelo próprio Worker na primeira requisição.
+[[d1_databases]]
+binding = "DB"
+database_name = "lia-agenda"
+database_id = "COLE-AQUI-O-ID-DO-SEU-D1"

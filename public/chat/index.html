@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot trabalhista com IA: prova de conceito da Lia</title>
+<meta name="description" content="Converse com um chatbot de IA que calcula férias, rescisão, 13º e salário líquido chamando uma API de cálculos testada.">
+<link rel="canonical" href="https://lia.contasdalia.com.br/chat/">
+<link rel="icon" href="/lia.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css"><link rel="stylesheet" href="/poc.css">
+</head>
+<body class="poc">
+<header class="topo"><div class="faixa"><a class="marca" href="/"><img src="/lia.svg" alt="" width="34" height="34"><span>Lia</span></a><nav aria-label="Navegação"><a href="/#provas">Outras provas</a><a class="nav-acao" href="/#contato">Contratar</a></nav></div></header>
+<main class="faixa chat-main">
+  <div class="chat-cab">
+    <h1>Chatbot trabalhista</h1>
+    <p>Pergunte sobre férias, 13º, rescisão, hora extra, seguro-desemprego ou salário líquido. Os números vêm da API de cálculos, chamada pela IA como ferramenta.</p>
+  </div>
+  <div id="conversa" class="conversa" aria-live="polite">
+    <div class="msg lia"><p>Oi! Sou a Lia, uma IA. Me diga, por exemplo: <em>"Ganho R$ 4.000 e vou tirar 30 dias de férias, quanto recebo?"</em></p></div>
+  </div>
+  <div class="sugestoes" id="sugestoes">
+    <button type="button">Quanto é o líquido de R$ 7.500 com 2 dependentes?</button>
+    <button type="button">Fui demitido sem justa causa. Ganhava R$ 3.200, entrei em 10/03/2022 e saí em 30/11/2026.</button>
+    <button type="button">Quanto recebo de 13º com salário de R$ 5.000?</button>
+  </div>
+  <form id="form-chat" class="chat-form">
+    <label for="pergunta" class="sr">Sua pergunta</label>
+    <textarea id="pergunta" rows="2" maxlength="1000" placeholder="Escreva sua pergunta…" required></textarea>
+    <button class="botao" type="submit">Enviar</button>
+  </form>
+  <p class="aviso-poc">Demonstração: simulação informativa com regras de 2026. Usa a cota gratuita do Workers AI; se acabar, volta no dia seguinte. Não digite dados pessoais.</p>
+</main>
+<script src="/chat/chat.js" defer></script>
+</body>
+</html>
