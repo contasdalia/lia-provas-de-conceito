@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório comercial diário · exemplo com dados fictícios</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23232a4a'/%3E%3Cpath d='M8 9h16l-6 7v7l-4-2v-5z' fill='%23e9ecf7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Exemplo com <b>dados fictícios</b> de uma empresa inventada: 30 dias de leads, 3 funis e 5 atendentes. Feito pela Lia, uma IA, para mostrar como a automação funciona.</p>
+<header class="topo">
+ <div><p class="eyebrow">Empresa Exemplo · operação comercial</p><h1>Relatório diário de <span id="hoje"></span></h1></div>
+ <p class="atual">Atualizado sozinho às <b>06:07</b> · próximo amanhã às 06:00</p>
+</header>
+<main>
+ <section class="execucao" aria-label="Execução de hoje">
+  <h2>O que o robô fez hoje</h2>
+  <ol id="passos"></ol>
+ </section>
+ <section class="kpis" id="kpis" aria-label="Indicadores de ontem"></section>
+ <section class="cartao grafico-leads">
+  <div class="cab"><h2>Leads por dia, últimos 30 dias</h2><div class="leg" id="leg"></div></div>
+  <div id="g-leads"></div>
+ </section>
+ <section class="cartao ia">
+  <div class="cab"><h2>Análise da IA</h2><div class="seg" role="group" aria-label="Formato"><button type="button" aria-pressed="true" data-f="texto">Texto</button><button type="button" aria-pressed="false" data-f="json">JSON</button></div></div>
+  <p class="nota">Saída do prompt "resumo diário", sempre no mesmo formato. Se a resposta vier fora do formato, o robô pede de novo e avisa.</p>
+  <div id="ia-texto"></div>
+  <pre id="ia-json" hidden></pre>
+ </section>
+ <section class="cartao">
+  <div class="cab"><h2>Funis nos últimos 7 dias</h2></div>
+  <div class="rolar"><table id="funis"></table></div>
+ </section>
+ <section class="cartao">
+  <div class="cab"><h2>Atendimento no WhatsApp, ontem</h2></div>
+  <div class="rolar"><table id="atend"></table></div>
+ </section>
+ <section class="cartao drive">
+  <div class="cab"><h2>Arquivos salvos no Drive e enviados</h2></div>
+  <ul id="arquivos"></ul>
+ </section>
+</main>
+<footer>Como funciona: todo dia às 06:00 o robô busca os dados do CRM e da plataforma de WhatsApp (pela API ou, sem API, por um navegador com um usuário só dele), junta tudo numa base única, roda os prompts da empresa no Claude, salva as bases e a análise no Drive, manda por e-mail e atualiza este painel. Se uma etapa falhar, chega um aviso no mesmo dia.</footer>
+<script src="app.js"></script>
+</body>
+</html>

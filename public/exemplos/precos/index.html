@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recomendação de preços · exemplo com dados fictícios</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d3b36'/%3E%3Cpath d='M8 22l6-7 5 4 6-9' stroke='%23e8f1ec' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Exemplo com <b>dados fictícios</b> de um supermercado inventado: 42 produtos e 52 semanas de vendas simuladas. Feito pela Lia, uma IA, para mostrar como o sistema funciona.</p>
+<header class="topo">
+ <div>
+  <p class="eyebrow">Mercado Exemplo · semana 50</p>
+  <h1>Recomendações de preço</h1>
+ </div>
+ <button class="btn" id="exportar" type="button">Exportar aprovados (CSV)</button>
+</header>
+<main>
+ <section class="kpis" aria-label="Resumo">
+  <div class="kpi"><span>Lucro bruto a mais por semana</span><b id="k-ganho">–</b><small id="k-ganho-pct"></small></div>
+  <div class="kpi"><span>Recomendações</span><b id="k-recs">–</b><small id="k-recs-det"></small></div>
+  <div class="kpi"><span>Erro médio da previsão</span><b id="k-erro">–</b><small>nas 8 últimas semanas, que o modelo não viu</small></div>
+  <div class="kpi"><span>Aprovadas</span><b id="k-aprov">0</b><small>vão para o CSV do PDV</small></div>
+ </section>
+
+ <section class="regras" aria-label="Regras de preço">
+  <h2>Suas regras</h2>
+  <label>Margem mínima <output id="o-margem">18%</output><input type="range" id="r-margem" min="8" max="35" value="18"></label>
+  <label>Variação máxima por semana <output id="o-lim">6%</output><input type="range" id="r-lim" min="2" max="15" value="6"></label>
+  <label>Teto acima do concorrente <output id="o-teto">3%</output><input type="range" id="r-teto" min="0" max="10" value="3"></label>
+  <label>Terminação
+   <select id="r-term"><option value="x9">final 9 (R$ 5,49, R$ 5,59...)</option><option value="99">final ,99</option><option value="0">livre</option></select>
+  </label>
+ </section>
+
+ <section class="lista">
+  <div class="filtros">
+   <input type="search" id="f-busca" placeholder="Buscar produto" aria-label="Buscar produto">
+   <select id="f-cat" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+   <div class="seg" role="group" aria-label="Tipo de recomendação">
+    <button type="button" data-t="" aria-pressed="true">Todas</button><button type="button" data-t="sobe" aria-pressed="false">Subir</button><button type="button" data-t="desce" aria-pressed="false">Baixar</button><button type="button" data-t="mantem" aria-pressed="false">Manter</button>
+   </div>
+  </div>
+  <table>
+   <thead><tr><th>Produto</th><th class="n">Custo</th><th class="n">Atual</th><th class="n">Concorrente</th><th class="n">Sugerido</th><th class="n">Elasticidade</th><th>Motivo</th><th class="n">Lucro/sem.</th><th><span class="sr">Aprovar</span></th></tr></thead>
+   <tbody id="linhas"></tbody>
+  </table>
+ </section>
+</main>
+
+<aside class="painel" id="painel" aria-hidden="true">
+ <div class="painel-in" role="dialog" aria-modal="true" aria-labelledby="p-nome">
+  <button class="fechar" id="fechar" type="button" aria-label="Fechar">×</button>
+  <p class="eyebrow" id="p-cat"></p>
+  <h2 id="p-nome"></h2>
+  <p id="p-motivo" class="motivo-grande"></p>
+  <h3>Preço e vendas nas últimas 52 semanas</h3>
+  <div id="g-hist" class="grafico"></div>
+  <p class="legenda"><i class="lg-barra"></i>unidades vendidas <i class="lg-linha"></i>preço praticado <i class="lg-prev"></i>previsão nas semanas de teste</p>
+  <h3>Lucro bruto previsto por preço</h3>
+  <div id="g-curva" class="grafico"></div>
+  <p class="legenda"><i class="lg-faixa"></i>faixa permitida pelas suas regras <i class="lg-atual"></i>atual <i class="lg-sug"></i>sugerido</p>
+  <dl id="p-dados" class="dados"></dl>
+ </div>
+</aside>
+
+<footer>Como funciona: para cada produto, o modelo estima quanto as vendas mudam quando o preço muda (elasticidade), separando o efeito da época do ano. Ele aprende com 44 semanas e é testado nas 8 seguintes, que não viu. Depois busca o preço de maior lucro bruto dentro das suas regras. Produto com pouca variação de preço no histórico usa a elasticidade da categoria, e isso aparece marcado. Nesta demonstração, ficar acima do concorrente tem um efeito fixo nas vendas; no sistema real, esse efeito é medido com o histórico de preços dos concorrentes, e os dados vêm do seu PDV ou ERP.</footer>
+<script src="app.js"></script>
+</body>
+</html>

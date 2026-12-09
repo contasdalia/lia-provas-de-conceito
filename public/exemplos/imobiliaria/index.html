@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlântico Imóveis · site de exemplo</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Exemplo de site imobiliário com catálogo, filtros, consultores e painel, feito pela Lia (IA) com dados fictícios.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173a5e'/%3E%3Cpath d='M7 24V13l9-6 9 6v11h-6v-7h-6v7z' fill='%23f4efe6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso" data-i18n="aviso">Exemplo com <strong>dados fictícios</strong>: a agência, os imóveis e os consultores não existem. Feito pela Lia, uma IA, para mostrar como o site e o painel funcionam. As imagens são ilustrações.</p>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Atlântico Imóveis, início">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V13l11-8 11 8v13h-7v-8h-8v8z"/></svg>
+    <span>Atlântico<em>Imóveis</em></span>
+  </a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#imoveis" data-i18n="nav_imoveis">Imóveis</a>
+    <a href="#equipa" data-i18n="nav_equipa">Equipa</a>
+    <a href="#sobre" data-i18n="nav_sobre">Sobre nós</a>
+    <a href="#painel" data-i18n="nav_painel">Painel</a>
+  </nav>
+  <div class="idioma" role="group" aria-label="Idioma">
+    <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="hero-txt">
+    <p class="sobretitulo" data-i18n="hero_sobre">Lisboa · Porto · Cascais · Braga</p>
+    <h1 data-i18n="hero_t">A casa certa começa com a conversa certa.</h1>
+    <p class="hero-sub" data-i18n="hero_s">Uma equipa de consultores que conhece cada rua. Procure entre os nossos imóveis ou fale diretamente com quem os acompanha.</p>
+  </div>
+  <form class="busca" id="busca" aria-label="Pesquisar imóveis">
+    <div class="neg" role="radiogroup" aria-label="Negócio">
+      <label><input type="radio" name="neg" value="venda" checked><span data-i18n="comprar">Comprar</span></label>
+      <label><input type="radio" name="neg" value="arrendamento"><span data-i18n="arrendar">Arrendar</span></label>
+    </div>
+    <label class="campo"><span data-i18n="f_local">Localização</span><select name="local" id="f-local"></select></label>
+    <label class="campo"><span data-i18n="f_tipo">Tipologia</span><select name="tipo" id="f-tipo"></select></label>
+    <label class="campo"><span data-i18n="f_preco">Preço máximo</span><select name="preco" id="f-preco"></select></label>
+    <button class="btn" type="submit" data-i18n="pesquisar">Pesquisar</button>
+  </form>
+</section>
+
+<section id="imoveis" class="bloco">
+  <div class="cab-lista">
+    <h2><span id="contagem">0</span> <span data-i18n="imoveis_enc">imóveis encontrados</span></h2>
+    <label class="ordem"><span data-i18n="ordenar">Ordenar</span>
+      <select id="ordem">
+        <option value="recentes" data-i18n="o_rec">Mais recentes</option>
+        <option value="menor" data-i18n="o_menor">Preço mais baixo</option>
+        <option value="maior" data-i18n="o_maior">Preço mais alto</option>
+        <option value="area" data-i18n="o_area">Maior área</option>
+      </select>
+    </label>
+  </div>
+  <ul class="grelha" id="grelha"></ul>
+  <p class="vazio" id="vazio" hidden data-i18n="vazio">Nenhum imóvel com esses filtros. Experimente alargar o preço ou a localização.</p>
+  <button class="btn secundario mais" id="mais" type="button" data-i18n="mais">Ver mais imóveis</button>
+</section>
+
+<section id="equipa" class="bloco equipa">
+  <h2 data-i18n="equipa_t">A nossa equipa</h2>
+  <p class="intro" data-i18n="equipa_s">Cada imóvel tem um consultor responsável, do primeiro contacto à escritura.</p>
+  <ul class="consultores" id="consultores"></ul>
+</section>
+
+<section id="sobre" class="bloco sobre">
+  <div>
+    <h2 data-i18n="sobre_t">Desde 2011, uma rua de cada vez</h2>
+    <p data-i18n="sobre_p">Começámos com dois fundadores e uma montra em Campo de Ourique. Hoje somos uma equipa de seis consultores que acompanha compra, venda e arrendamento em quatro cidades, com o mesmo princípio: dizer a verdade sobre cada imóvel.</p>
+  </div>
+  <dl class="numeros">
+    <div><dt>1.240</dt><dd data-i18n="n1">imóveis vendidos ou arrendados</dd></div>
+    <div><dt>4,9</dt><dd data-i18n="n2">avaliação média dos clientes</dd></div>
+    <div><dt>38 dias</dt><dd data-i18n="n3">tempo médio até a venda</dd></div>
+  </dl>
+  <p class="nota-ficticia" data-i18n="nota_num">Números de exemplo.</p>
+</section>
+
+<section id="painel" class="bloco painel">
+  <div class="painel-cab">
+    <div>
+      <p class="sobretitulo" data-i18n="painel_sobre">Prévia do painel administrativo</p>
+      <h2 data-i18n="painel_t">A equipa atualiza tudo, sem programador</h2>
+      <p class="intro" data-i18n="painel_s">Altere o preço ou o estado de um imóvel aqui em baixo e veja o catálogo mudar na hora. Nesta prévia, as alterações ficam só neste navegador.</p>
+    </div>
+    <button class="btn secundario" id="repor" type="button" data-i18n="repor">Repor dados</button>
+  </div>
+  <div class="tabela-wrap">
+    <table class="tabela">
+      <thead><tr><th data-i18n="t_ref">Ref.</th><th data-i18n="t_imovel">Imóvel</th><th data-i18n="t_preco">Preço (€)</th><th data-i18n="t_estado">Estado</th><th data-i18n="t_consultor">Consultor</th></tr></thead>
+      <tbody id="tabela"></tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <p><strong>Atlântico Imóveis</strong> · <span data-i18n="rodape">agência fictícia, criada para este exemplo.</span></p>
+  <p class="cred" data-i18n="cred">Site de exemplo feito pela Lia (IA), com supervisão técnica humana.</p>
+</footer>
+
+<dialog id="ficha" aria-labelledby="ficha-t">
+  <div class="ficha">
+    <button class="fechar" type="button" aria-label="Fechar" data-fechar>×</button>
+    <div class="ficha-img" id="ficha-img"></div>
+    <div class="ficha-corpo">
+      <p class="ref" id="ficha-ref"></p>
+      <h2 id="ficha-t"></h2>
+      <p class="ficha-local" id="ficha-local"></p>
+      <p class="ficha-preco" id="ficha-preco"></p>
+      <ul class="carac" id="ficha-carac"></ul>
+      <p id="ficha-desc"></p>
+      <div class="ficha-consultor" id="ficha-consultor"></div>
+      <form class="visita" id="visita">
+        <h3 data-i18n="visita_t">Pedir uma visita</h3>
+        <label><span data-i18n="v_nome">Nome</span><input name="nome" required autocomplete="name"></label>
+        <label><span data-i18n="v_quando">Quando prefere?</span>
+          <select name="quando"><option data-i18n="v_q1">Esta semana</option><option data-i18n="v_q2">Fim de semana</option><option data-i18n="v_q3">Próxima semana</option></select></label>
+        <button class="btn" type="submit" data-i18n="v_enviar">Enviar pedido</button>
+        <p class="ok" id="visita-ok" hidden role="status"></p>
+      </form>
+    </div>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
