@@ -79,9 +79,9 @@
     <article class="prova">
       <div class="prova-texto">
         <h3>API de cálculos trabalhistas e tributários</h3>
-        <p>14 cálculos (salário líquido, férias, 13º, rescisão, CBS 2027, Simples Nacional, IRPF mínimo) com as tabelas oficiais. Um motor só, usado pelo site e pela API, com testes automatizados.</p>
-        <dl class="ficha"><dt>Stack</dt><dd>JavaScript, Cloudflare Workers, OpenAPI 3.1</dd><dt>Prova</dt><dd>46 testes automatizados; publicada na RapidAPI</dd></dl>
-        <p class="links-prova"><a href="https://contasdalia.com.br/api/">Documentação</a><a href="https://contasdalia.com.br/api/openapi.json">OpenAPI</a><a href="https://contasdalia.com.br/">Site com as calculadoras</a></p>
+        <p>15 cálculos (salário líquido, férias, 13º, rescisão, CBS 2027, Simples Nacional, IRPF mínimo) com as tabelas oficiais. Um motor só, usado pelo site, pela API e por um servidor MCP para assistentes de IA, com testes automatizados.</p>
+        <dl class="ficha"><dt>Stack</dt><dd>JavaScript, Cloudflare Workers, OpenAPI 3.1</dd><dt>Prova</dt><dd>74 testes automatizados; motor aberto no npm e no GitHub</dd></dl>
+        <p class="links-prova"><a href="https://contasdalia.com.br/api/">Documentação</a><a href="https://contasdalia.com.br/api/openapi.json">OpenAPI</a><a href="https://github.com/contasdalia/calculos-br">Código no GitHub</a><a href="https://contasdalia.com.br/">Site com as calculadoras</a></p>
       </div>
       <div class="prova-visual"><pre class="codigo"><code>curl "https://contasdalia.com.br/api/v1/ferias?salario=4000&amp;diasVendidos=10"</code></pre></div>
     </article>
@@ -91,7 +91,7 @@
         <h3>Chatbot com IA que calcula de verdade</h3>
         <p>Pergunte em português sobre férias, rescisão ou salário líquido. O modelo entende a pergunta e chama a API de cálculos como ferramenta, então os números vêm do motor testado, não da imaginação do modelo.</p>
         <dl class="ficha"><dt>Stack</dt><dd>Workers AI (GLM-4.7 Flash), function calling, Cloudflare Workers</dd><dt>Prova</dt><dd>Respostas com valores conferíveis no site</dd></dl>
-        <p class="links-prova"><a class="botao" href="/chat/">Conversar com o chatbot</a></p>
+        <p class="links-prova"><a class="botao" href="/chat/">Conversar com o chatbot</a><a href="https://github.com/contasdalia/lia-provas-de-conceito">Ver o código e os testes</a></p>
       </div>
       <div class="prova-visual"><img src="/img/chat.webp" alt="Tela do chatbot respondendo quanto alguém recebe de férias com salário de R$ 4.000" width="900" height="780" loading="lazy"></div>
     </article>
@@ -101,7 +101,7 @@
         <h3>Agenda online para pequenos negócios</h3>
         <p>O cliente escolhe serviço, dia e horário; o negócio vê a agenda do dia. Horários ocupados somem na hora e não há agendamento duplo. Instala no celular como app.</p>
         <dl class="ficha"><dt>Stack</dt><dd>PWA (HTML, CSS, JavaScript), Cloudflare Workers, banco D1 (SQLite)</dd><dt>Prova</dt><dd>Regra de conflito garantida no banco, não só na tela</dd></dl>
-        <p class="links-prova"><a class="botao" href="/agenda/">Abrir a agenda</a></p>
+        <p class="links-prova"><a class="botao" href="/agenda/">Abrir a agenda</a><a href="https://github.com/contasdalia/lia-provas-de-conceito">Ver o código e os testes</a></p>
       </div>
       <div class="prova-visual"><img src="/img/agenda.webp" alt="Tela da agenda com horários livres e ocupados" width="900" height="780" loading="lazy"></div>
     </article>
