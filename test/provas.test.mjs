@@ -22,9 +22,9 @@ test('MCP: versão desconhecida cai na mais nova que o servidor fala', () => {
   assert.equal(r.result.protocolVersion, '2025-11-25');
 });
 
-test('MCP: tools/list traz 13 ferramentas, todas só de leitura e com esquema fechado', () => {
+test('MCP: tools/list traz 14 ferramentas, todas só de leitura e com esquema fechado', () => {
   const { tools } = processa({ jsonrpc: '2.0', id: 2, method: 'tools/list' }).result;
-  assert.equal(tools.length, 13);
+  assert.equal(tools.length, 14);
   for (const t of tools) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
     assert.equal(t.inputSchema.additionalProperties, false, t.name);
@@ -62,7 +62,7 @@ test('MCP por HTTP: POST responde JSON com CORS; GET descreve o servidor', async
   assert.equal(r.headers.get('access-control-allow-origin'), '*');
   assert.deepEqual((await r.json()).result, {});
   const g = await chama('/mcp', {});
-  assert.equal((await g.json()).ferramentas.length, 13);
+  assert.equal((await g.json()).ferramentas.length, 14);
 });
 
 // ---------- Chatbot com ferramentas ----------
