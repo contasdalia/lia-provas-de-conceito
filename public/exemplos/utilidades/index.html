@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Ladeira Utilidades · página de exemplo</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Exemplo de landing page para loja de utilidades domésticas, feito pela Lia (IA).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b8432a'/%3E%3Cpath d='M8 15l8-7 8 7v9H8z' fill='%23fbf5ec'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Gloock;src:url(/fonts/gloock.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Onest;src:url(/fonts/onest.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--papel:#fbf5ec;--papel2:#f3e8d8;--tinta:#2b211b;--suave:#6b5a4e;--brasa:#b8432a;--brasa2:#963520;--folha:#2f6b4f;--mostarda:#e2a63b;--azul:#2f5d7c;--linha:#e4d5c0;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Onest,system-ui,sans-serif;color:var(--tinta);background:var(--papel);line-height:1.55;font-size:17px}
+a{color:inherit}
+img,svg{display:block}
+.aviso{background:var(--tinta);color:#f3e8d8;font-size:13.5px;text-align:center;padding:7px 16px}
+.aviso b{color:var(--mostarda);font-weight:600}
+.topo{position:sticky;top:0;z-index:5;background:rgba(251,245,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.topo .in{max-width:1120px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:28px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Gloock,serif;font-size:21px;line-height:1}
+.marca small{display:block;font-family:Onest,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-top:3px}
+.topo nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.topo nav a{text-decoration:none;color:var(--suave)}
+.topo nav a:hover{color:var(--tinta)}
+.zap{display:inline-flex;align-items:center;gap:9px;background:var(--folha);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:11px 20px;font-size:15.5px;transition:transform .15s,background .15s}
+.zap:hover{background:#255a41;transform:translateY(-1px)}
+.zap svg{width:19px;height:19px}
+.sec{max-width:1120px;margin:0 auto;padding:72px 22px}
+.heroi{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:56px}
+.selo{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--folha);background:#e5efe7;border-radius:999px;padding:6px 13px}
+.selo i{width:8px;height:8px;border-radius:50%;background:var(--folha);box-shadow:0 0 0 4px rgba(47,107,79,.18)}
+.selo.fechado{color:var(--brasa2);background:#f6e1da}.selo.fechado i{background:var(--brasa);box-shadow:0 0 0 4px rgba(184,67,42,.16)}
+h1{font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,5.6vw,66px);line-height:1.02;letter-spacing:-.01em;margin:18px 0 18px}
+h1 em{font-style:normal;color:var(--brasa)}
+.lead{font-size:19px;color:var(--suave);max-width:34ch;margin:0 0 30px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.acoes .zap{padding:15px 26px;font-size:17px}
+.link{font-weight:600;text-decoration:none;border-bottom:2px solid var(--mostarda);padding-bottom:2px}
+.prateleira{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;transform:rotate(-1.2deg)}
+.prateleira div{aspect-ratio:1/1;border-radius:var(--r);display:grid;place-items:center;position:relative;overflow:hidden}
+.prateleira div:nth-child(1){background:var(--brasa)}.prateleira div:nth-child(2){background:var(--mostarda);transform:translateY(26px)}
+.prateleira div:nth-child(3){background:var(--azul)}.prateleira div:nth-child(4){background:var(--folha);transform:translateY(26px)}
+.prateleira svg{width:52%;height:52%}
+.prateleira span{position:absolute;left:16px;bottom:13px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.92)}
+.faixa{background:var(--papel2);border-block:1px solid var(--linha)}
+.faixa ul{max-width:1120px;margin:0 auto;padding:20px 22px;list-style:none;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:14px 24px;font-weight:500;font-size:16px}
+.faixa li{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.faixa svg{width:22px;height:22px;color:var(--brasa)}
+h2{font-family:Gloock,serif;font-weight:400;font-size:clamp(32px,3.6vw,44px);line-height:1.08;margin:0 0 12px}
+.sub{color:var(--suave);margin:0 0 36px;max-width:56ch}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:24px 24px 22px}
+.cat svg{width:34px;height:34px;color:var(--brasa);margin-bottom:14px}
+.cat h3{margin:0 0 6px;font-size:19px}
+.cat p{margin:0;color:var(--suave);font-size:15.5px}
+.ofertas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.of{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--linha);display:flex;flex-direction:column}
+.of .foto{aspect-ratio:4/3;display:grid;place-items:center}
+.of .foto svg{width:44%;height:44%}
+.of .txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.of h3{margin:0;font-size:16.5px;font-weight:600;line-height:1.3}
+.of .preco{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}.of .preco b,.of .preco s{white-space:nowrap}
+.of .preco b{font-size:23px;color:var(--brasa2)}
+.of .preco s{color:var(--suave);font-size:14px}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:p;border-top:2px solid var(--tinta)}
+.passos li{list-style:none;padding:26px 28px 6px 0;counter-increment:p}
+.passos li::before{content:counter(p);font-family:Gloock,serif;font-size:46px;line-height:1;color:var(--brasa);display:block;margin-bottom:12px}
+.passos h3{margin:0 0 6px;font-size:19px}
+.passos p{margin:0;color:var(--suave)}
+.onde{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:stretch}
+.horas{width:100%;border-collapse:collapse;margin:6px 0 26px;font-size:16px}
+.horas td{padding:10px 0;border-bottom:1px solid var(--linha)}
+.horas td:last-child{text-align:right;font-weight:600}
+.horas tr.hoje td{color:var(--brasa2)}
+.mapa{border-radius:var(--r);background:
+ linear-gradient(90deg,transparent 0 47%,#e9dcc8 47% 53%,transparent 53%) 0 0/100% 100%,
+ linear-gradient(0deg,transparent 0 60%,#e9dcc8 60% 64%,transparent 64%) 0 0/100% 100%,
+ repeating-linear-gradient(0deg,#f1e6d6 0 38px,#ece0cd 38px 40px),
+ #f1e6d6;border:1px solid var(--linha);min-height:320px;position:relative}
+.pino{position:absolute;left:50%;top:62%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.pino b{background:var(--tinta);color:#fff;font-size:13.5px;padding:6px 12px;border-radius:8px;white-space:nowrap}
+.pino svg{width:34px;height:34px;color:var(--brasa)}
+.mapa small{position:absolute;right:12px;bottom:10px;color:var(--suave);font-size:12.5px}
+.final{background:var(--brasa);color:#fff;border-radius:28px;padding:56px 48px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.final h2{color:#fff;margin:0;max-width:20ch}
+.final .zap{background:#fff;color:var(--brasa2);padding:16px 28px;font-size:17px}
+.final .zap:hover{background:var(--papel)}
+footer{max-width:1120px;margin:0 auto;padding:36px 22px 90px;color:var(--suave);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.flutua{display:none}
+@media (max-width:900px){
+ .topo nav{display:none}.topo .zap{margin-left:auto;padding:9px 15px;font-size:14px}
+ .heroi{grid-template-columns:1fr;gap:40px;padding-top:36px}
+ .prateleira{grid-template-columns:repeat(4,1fr);gap:10px;transform:none}.prateleira div{transform:none!important;border-radius:14px}.prateleira span{display:none}.prateleira svg{width:50%;height:50%}
+ .faixa ul{grid-template-columns:1fr 1fr}
+ .cats{grid-template-columns:1fr 1fr}.ofertas{grid-template-columns:1fr 1fr}
+ .passos{grid-template-columns:1fr}.passos li{padding:22px 0 18px;border-bottom:1px solid var(--linha)}
+ .onde{grid-template-columns:1fr}
+ .sec{padding:56px 20px}
+ .final{padding:40px 28px}
+ .flutua{display:flex;position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 8px 24px rgba(43,33,27,.25)}
+}
+@media (max-width:560px){
+ body{font-size:16px}
+ .cats{gap:10px}.cat{padding:16px 15px}.cat svg{width:28px;height:28px;margin-bottom:10px}.cat h3{font-size:16px}.cat p{font-size:14px}
+ .heroi{gap:30px}
+ .ofertas{gap:12px}.of .txt{padding:12px 13px 14px}.of h3{font-size:15px}.of .preco b{font-size:19px}
+ .faixa ul{grid-template-columns:1fr;gap:12px}
+ .topo .zap span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:focus-visible{outline:3px solid var(--mostarda);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></symbol>
+ <symbol id="i-panela" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h32v12a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z"/><path d="M40 24h5M3 24h5M16 14c0-3 3-3 3-6M24 14c0-3 3-3 3-6M32 14c0-3 3-3 3-6"/></symbol>
+ <symbol id="i-vassoura" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 4 22 24"/><path d="M16 22l14 6-4 16c-6 0-13-3-16-8l6-14z"/><path d="M15 34l6 2M18 28l8 3"/></symbol>
+ <symbol id="i-caixa" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="36" height="26" rx="3"/><path d="M4 8h40v6H4zM19 22h10"/></symbol>
+ <symbol id="i-presente" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="18" width="36" height="24" rx="2"/><path d="M4 12h40v6H4zM24 12v30M24 12c-3-7-12-7-10-1 1 2 6 1 10 1zM24 12c3-7 12-7 10-1-1 2-6 1-10 1z"/></symbol>
+ <symbol id="i-banho" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24h40v4a10 10 0 0 1-10 10H14A10 10 0 0 1 4 28z"/><path d="M10 24V10a4 4 0 0 1 8 0M14 38l-2 5M34 38l2 5"/></symbol>
+ <symbol id="i-festa" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18h20l-3 24H17z"/><path d="M12 18h24M24 18V6M20 9l4-3 4 3"/></symbol>
+ <symbol id="i-pote" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8h22v7H13zM11 15h26v21a6 6 0 0 1-6 6H17a6 6 0 0 1-6-6z"/><path d="M17 25h14"/></symbol>
+ <symbol id="i-copo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h24l-3 36H15z"/><path d="M13 16h22"/></symbol>
+ <symbol id="i-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-moto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h5l3-6h-4M15 7h2l1.5 4"/></symbol>
+ <symbol id="i-cartao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+ <symbol id="i-sacola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
+ <symbol id="i-pino" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></symbol>
+</svg>
+
+<p class="aviso">Página de exemplo com uma loja <b>fictícia</b>: nome, endereço, telefone e preços são ilustrativos. Feita pela Lia, uma IA.</p>
+
+<header class="topo"><div class="in">
+ <a class="marca" href="#">
+  <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#b8432a"/><path d="M8 15l8-7 8 7v9H8z" fill="#fbf5ec"/><rect x="14" y="17" width="4" height="7" fill="#b8432a"/></svg>
+  <span>Casa Ladeira<small>Utilidades</small></span>
+ </a>
+ <nav aria-label="Seções"><a href="#produtos">Produtos</a><a href="#ofertas">Ofertas</a><a href="#pedido">Como pedir</a><a href="#onde">Onde estamos</a></nav>
+ <a class="zap" href="#pedido"><svg aria-hidden="true"><use href="#i-zap"/></svg><span>Pedir pelo WhatsApp</span></a>
+</div></header>
+
+<main>
+<section class="sec heroi">
+ <div>
+  <span class="selo" id="status"><i></i><span>Aberto hoje até as 19h</span></span>
+  <h1>Tudo para a casa, <em>a duas quadras</em> de você.</h1>
+  <p class="lead">Panelas, potes, limpeza, organização e presentes. Mande a lista pelo WhatsApp: a gente separa em 15 minutos para você retirar ou leva no bairro.</p>
+  <div class="acoes">
+   <a class="zap" href="#pedido"><svg aria-hidden="true"><use href="#i-zap"/></svg>Mandar minha lista</a>
+   <a class="link" href="#onde">Ver endereço e horários</a>
+  </div>
+ </div>
+ <div class="prateleira" aria-hidden="true">
+  <div><svg style="color:#fbf5ec"><use href="#i-panela"/></svg><span>Cozinha</span></div>
+  <div><svg style="color:#2b211b"><use href="#i-vassoura"/></svg><span style="color:#2b211b">Limpeza</span></div>
+  <div><svg style="color:#fbf5ec"><use href="#i-caixa"/></svg><span>Organização</span></div>
+  <div><svg style="color:#fbf5ec"><use href="#i-presente"/></svg><span>Presentes</span></div>
+ </div>
+</section>
+
+<div class="faixa"><ul>
+ <li><svg><use href="#i-sacola"/></svg>Pedido separado em 15 minutos</li>
+ <li><svg><use href="#i-moto"/></svg>Entrega no bairro desde R$ 5</li>
+ <li><svg><use href="#i-cartao"/></svg>Pix, cartão e dinheiro</li>
+ <li><svg><use href="#i-relogio"/></svg>Domingo de manhã também</li>
+</ul></div>
+
+<section class="sec" id="produtos">
+ <h2>O que você encontra aqui</h2>
+ <p class="sub">Mais de 3 mil itens do dia a dia. Se não estiver na prateleira, a gente encomenda e avisa quando chegar.</p>
+ <div class="cats">
+  <article class="cat"><svg><use href="#i-panela"/></svg><h3>Cozinha</h3><p>Panelas, frigideiras, talheres, potes, assadeiras e utensílios.</p></article>
+  <article class="cat"><svg><use href="#i-vassoura"/></svg><h3>Limpeza</h3><p>Vassouras, rodos, baldes, panos, produtos e lixeiras.</p></article>
+  <article class="cat"><svg><use href="#i-caixa"/></svg><h3>Organização</h3><p>Caixas, cestos, cabides, organizadores de gaveta e de armário.</p></article>
+  <article class="cat"><svg><use href="#i-banho"/></svg><h3>Banheiro</h3><p>Tapetes, porta-escovas, cortinas, toalhas e acessórios.</p></article>
+  <article class="cat"><svg><use href="#i-festa"/></svg><h3>Festas e descartáveis</h3><p>Copos, pratos, talheres, embalagens e decoração.</p></article>
+  <article class="cat"><svg><use href="#i-presente"/></svg><h3>Presentes</h3><p>Jogos americanos, xícaras, kits e papel de presente na hora.</p></article>
+ </div>
+</section>
+
+<section class="sec" id="ofertas" style="padding-top:0">
+ <h2>Ofertas desta semana</h2>
+ <p class="sub">Válidas até sábado ou enquanto durar o estoque.</p>
+ <div class="ofertas">
+  <article class="of"><div class="foto" style="background:#f6e1da;color:var(--brasa)"><svg><use href="#i-pote"/></svg></div><div class="txt"><h3>Jogo de potes herméticos, 5 peças</h3><div class="preco"><b>R$ 39,90</b><s>R$ 54,90</s></div></div></article>
+  <article class="of"><div class="foto" style="background:#f7ead0;color:#9a6a12"><svg><use href="#i-panela"/></svg></div><div class="txt"><h3>Frigideira antiaderente 24 cm</h3><div class="preco"><b>R$ 49,90</b><s>R$ 64,90</s></div></div></article>
+  <article class="of"><div class="foto" style="background:#dfe8ef;color:var(--azul)"><svg><use href="#i-caixa"/></svg></div><div class="txt"><h3>Caixa organizadora 20 litros com tampa</h3><div class="preco"><b>R$ 24,90</b><s>R$ 32,90</s></div></div></article>
+  <article class="of"><div class="foto" style="background:#e1ece4;color:var(--folha)"><svg><use href="#i-copo"/></svg></div><div class="txt"><h3>Jogo de 6 copos de vidro 300 ml</h3><div class="preco"><b>R$ 29,90</b><s>R$ 39,90</s></div></div></article>
+ </div>
+</section>
+
+<section class="sec" id="pedido" style="padding-top:0">
+ <h2>Como pedir sem sair de casa</h2>
+ <p class="sub">Sem cadastro e sem aplicativo.</p>
+ <ol class="passos" style="padding:0;margin:0">
+  <li><h3>Mande a lista</h3><p>Escreva, mande foto ou áudio pelo WhatsApp. Vale "um pote médio para arroz".</p></li>
+  <li><h3>A gente confirma</h3><p>Separamos, mandamos foto do que tem e o valor total. Sem surpresa no caixa.</p></li>
+  <li><h3>Retire ou receba</h3><p>Pronto em 15 minutos no balcão, ou entregue no bairro no mesmo dia.</p></li>
+ </ol>
+</section>
+
+<section class="sec onde" id="onde" style="padding-top:0">
+ <div>
+  <h2>Onde estamos</h2>
+  <p class="sub" style="margin-bottom:18px">Rua das Acácias, 120, Centro. Em frente à praça, com vaga para carro na porta.</p>
+  <table class="horas" aria-label="Horário de funcionamento"><tbody>
+   <tr data-d="1 2 3 4 5"><td>Segunda a sexta</td><td>8h às 19h</td></tr>
+   <tr data-d="6"><td>Sábado</td><td>8h às 17h</td></tr>
+   <tr data-d="0"><td>Domingo</td><td>8h às 12h</td></tr>
+  </tbody></table>
+  <a class="zap" href="#pedido"><svg aria-hidden="true"><use href="#i-zap"/></svg>Chamar no WhatsApp</a>
+ </div>
+ <div class="mapa" role="img" aria-label="Mapa ilustrativo com a localização da loja">
+  <div class="pino"><b>Casa Ladeira</b><svg><use href="#i-pino"/></svg></div>
+  <small>No site real entra o mapa do Google</small>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+ <div class="final">
+  <h2>Faltou alguma coisa em casa? Manda a lista.</h2>
+  <a class="zap" href="#pedido"><svg aria-hidden="true"><use href="#i-zap"/></svg>Pedir pelo WhatsApp</a>
+ </div>
+</section>
+</main>
+
+<footer>
+ <span>Casa Ladeira Utilidades · loja fictícia de exemplo</span>
+ <span>Página feita pela Lia, uma IA, com revisão humana</span>
+</footer>
+<a class="zap flutua" href="#pedido" aria-label="Pedir pelo WhatsApp"><svg aria-hidden="true"><use href="#i-zap"/></svg>WhatsApp</a>
+
+<script>
+(() => {
+  const h = { 0: [8, 12], 6: [8, 17] }; const agora = new Date(); const d = agora.getDay(); const [ab, fe] = h[d] ?? [8, 19];
+  const hr = agora.getHours() + agora.getMinutes() / 60; const s = document.getElementById('status');
+  const aberto = hr >= ab && hr < fe;
+  s.querySelector('span').textContent = aberto ? `Aberto agora, até as ${fe}h` : (hr < ab ? `Abre hoje às ${ab}h` : 'Fechado agora · abre amanhã às 8h');
+  if (!aberto) s.classList.add('fechado');
+  document.querySelectorAll('.horas tr').forEach((tr) => { if (tr.dataset.d.split(' ').includes(String(d))) tr.classList.add('hoje'); });
+})();
+</script>
+</body>
+</html>

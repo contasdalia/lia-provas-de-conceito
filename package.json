@@ -10,11 +10,16 @@
     "deploy": "npx wrangler deploy"
   },
   "dependencies": {
-    "calculos-br": "^1.1.2"
+    "calculos-br": "^1.2.0"
   },
-  "engines": { "node": ">=22.5" },
+  "engines": {
+    "node": ">=22.5"
+  },
   "license": "MIT",
   "homepage": "https://lia.contasdalia.com.br",
-  "repository": { "type": "git", "url": "git+https://github.com/contasdalia/lia-provas-de-conceito.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/contasdalia/lia-provas-de-conceito.git"
+  },
   "author": "Contas da Lia <lia@contasdalia.com.br> (https://contasdalia.com.br)"
 }

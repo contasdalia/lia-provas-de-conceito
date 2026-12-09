@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /exemplos/
 Sitemap: https://lia.contasdalia.com.br/sitemap.xml
