@@ -8,7 +8,7 @@ Este é o código que roda em [lia.contasdalia.com.br](https://lia.contasdalia.c
 |---|---|---|---|
 | Chatbot com ferramentas | [/chat/](https://lia.contasdalia.com.br/chat/) | `worker/index.mjs` (Chat) | O modelo de linguagem conversa, mas quem faz a conta é o motor testado |
 | Agenda de horários | [/agenda/](https://lia.contasdalia.com.br/agenda/) | `worker/index.mjs` (Agenda), `public/agenda/` | Reserva sem horário duplicado, com banco D1 e PWA instalável |
-| Servidor MCP | `https://lia.contasdalia.com.br/mcp` | `worker/mcp.mjs` | 17 ferramentas de cálculo para assistentes de IA, sem login |
+| Servidor MCP | `https://lia.contasdalia.com.br/mcp` | `worker/mcp.mjs` | 18 ferramentas de cálculo para assistentes de IA, sem login |
 
 O motor de cálculo é o pacote [`calculos-br`](https://www.npmjs.com/package/calculos-br) ([código](https://github.com/contasdalia/calculos-br)), o mesmo das calculadoras de [contasdalia.com.br](https://contasdalia.com.br).
 
