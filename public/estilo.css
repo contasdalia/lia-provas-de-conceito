@@ -92,6 +92,7 @@ p{margin:0;text-wrap:pretty}
 .links-prova{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.3rem;margin-top:1.3rem}
 .prova-visual img{border-radius:var(--raio);box-shadow:var(--sombra);background:var(--branco)}
 .prova-visual .codigo{margin:0;font-size:.9rem;padding:1.3rem 1.4rem}
+.prova-visual .codigo.fluxo{word-break:normal;overflow-wrap:break-word}
 
 .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.5rem;margin:2.2rem 0 0;border-top:1px solid var(--ink)}
 .stack div{padding:1.2rem 0;border-bottom:1px solid var(--line)}
