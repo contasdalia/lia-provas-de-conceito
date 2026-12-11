@@ -1,0 +1,16 @@
+name = "loja-mercado-pago-exemplo"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+# Crie o KV com `npx wrangler kv namespace create LOJA` e cole o id abaixo.
+[[kv_namespaces]]
+binding = "LOJA"
+id = "COLE-AQUI-O-ID-DO-SEU-KV"
+
+# Segredos (nunca neste arquivo):
+#   npx wrangler secret put MP_ACCESS_TOKEN     # Access Token da sua aplicação no Mercado Pago
+#   npx wrangler secret put MP_WEBHOOK_SECRET   # assinatura secreta da seção Webhooks do painel
+#   npx wrangler secret put DOWNLOAD_SECRET     # qualquer texto longo e aleatório
+#   npx wrangler secret put RESEND_API_KEY      # chave do serviço de e-mail
+[vars]
+REMETENTE = "Loja <loja@seu-dominio.example>"
